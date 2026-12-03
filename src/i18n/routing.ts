@@ -29,6 +29,8 @@ export const routing = defineRouting({
   locales: [...locales],
   defaultLocale: "en",
   localePrefix: "as-needed",
+  // Untranslated locales are noindex. Do not advertise them as hreflang alternates.
+  alternateLinks: false,
   // Keep English URLs stable for SEO — do not redirect by Accept-Language cookie.
   localeDetection: false,
 });
