@@ -5,12 +5,17 @@ import PageHero from "@/components/ui/PageHero";
 import EmailLink from "@/components/contact/EmailLink";
 import Link from "next/link";
 
-export const metadata = buildMetadata({
-  title: "Disclaimer | Ranburg LLP",
-  description:
-    "Disclaimer for Ranburg.com free online tools, calculators, and utilities. Results are estimates only — not professional advice.",
-  path: "/disclaimer",
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Disclaimer | Ranburg LLP",
+    description:
+      "Disclaimer for Ranburg.com free online tools, calculators, and utilities. Results are estimates only — not professional advice.",
+    path: "/disclaimer",
+    locale,
+  });
+}
 
 export default async function DisclaimerPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;

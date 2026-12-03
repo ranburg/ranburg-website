@@ -19,20 +19,25 @@ const sfArrow =
   "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-theme-subtle bg-theme-surface text-theme-muted transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent";
 import { iconWell } from "@/components/tools/iconWell";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Free Salesforce Tools — Developer & Admin Utilities | Ranburg",
-  description:
-    "Salesforce tools for admins and developers: formula generators, SOQL builder, Apex helpers, admin utilities, and productivity tools. Free from Ranburg LLP.",
-  path: "/tools/salesforce",
-  keywords: [
-    "Salesforce tools",
-    "Salesforce developer tools",
-    "Salesforce admin tools",
-    "Salesforce productivity tools",
-    "Salesforce formula generator",
-    "SOQL builder",
-  ],
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Free Salesforce Tools — Developer & Admin Utilities | Ranburg",
+    description:
+      "Salesforce tools for admins and developers: formula generators, SOQL builder, Apex helpers, admin utilities, and productivity tools. Free from Ranburg LLP.",
+    path: "/tools/salesforce",
+    locale,
+    keywords: [
+      "Salesforce tools",
+      "Salesforce developer tools",
+      "Salesforce admin tools",
+      "Salesforce productivity tools",
+      "Salesforce formula generator",
+      "SOQL builder",
+    ],
+  });
+}
 
 const SEO_SECTIONS = [
   {

@@ -64,7 +64,7 @@ export const IMAGE_TOOLS: ToolConfig[] = [
     popular: true,
     keywords: ["jpg to png", "jpeg to png", "convert jpg to png", "image converter", "jpg to png online free"],
     howToUse: ["Upload a JPG or JPEG file.", "Preview the converted PNG.", "Download the PNG file."],
-    formula: "Canvas drawImage → toDataURL('image/png')",
+    formula: "The JPEG is drawn onto a canvas and exported with toDataURL('image/png').",
     faq: privacyFaq,
     seoDescription:
       "Convert JPG to PNG online for free. Fast, secure, no software required. Turn JPEG photos into PNG images in your browser — no signup.",
@@ -95,7 +95,7 @@ export const IMAGE_TOOLS: ToolConfig[] = [
     badge: "Image Converter",
     keywords: ["webp to png", "convert webp to png", "webp to png online free"],
     howToUse: ["Upload a WebP image.", "Preview the PNG output.", "Download PNG."],
-    formula: "Canvas drawImage → toDataURL('image/png')",
+    formula: "The WebP is drawn onto a canvas and exported with toDataURL('image/png').",
     faq: privacyFaq,
     seoDescription:
       "Convert WEBP to PNG online for free. Make WebP images compatible with editors and platforms that need PNG — secure, no signup.",

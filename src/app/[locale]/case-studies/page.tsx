@@ -7,13 +7,18 @@ import { CASE_STUDIES } from "@/lib/caseStudiesConfig";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Salesforce Case Studies & Success Stories | Ranburg LLP",
-  description:
-    "Revenue Cloud, OmniStudio, Industries Cloud, and enterprise integration case studies from certified Ranburg Salesforce consultants.",
-  path: "/case-studies",
-  keywords: ["Salesforce case studies", "Revenue Cloud implementation", "OmniStudio project", "Ranburg LLP"],
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Salesforce Case Studies & Success Stories | Ranburg LLP",
+    description:
+      "Revenue Cloud, OmniStudio, Industries Cloud, and enterprise integration case studies from certified Ranburg Salesforce consultants.",
+    path: "/case-studies",
+    locale,
+    keywords: ["Salesforce case studies", "Revenue Cloud implementation", "OmniStudio project", "Ranburg LLP"],
+  });
+}
 
 export default async function CaseStudiesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;

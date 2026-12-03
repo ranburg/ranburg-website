@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getServiceBySlug, SERVICES_CONFIG } from "@/lib/servicesConfig";
 import { getServiceIcon } from "@/lib/serviceIcons";
 import { SITE } from "@/lib/siteConfig";
+import type { AppLocale } from "@/i18n/routing";
 import { serviceJsonLd, faqJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -116,7 +117,7 @@ export default function ServicePageShell({ slug }: ServicePageShellProps) {
   );
 }
 
-export function getServiceMetadata(slug: string) {
+export function getServiceMetadata(slug: string, locale: AppLocale = "en") {
   const service = getServiceBySlug(slug);
   if (!service) return {};
   return buildMetadata({
@@ -124,5 +125,6 @@ export function getServiceMetadata(slug: string) {
     description: service.seo.description,
     path: `/services/${slug}`,
     keywords: service.seo.keywords,
+    locale,
   });
 }

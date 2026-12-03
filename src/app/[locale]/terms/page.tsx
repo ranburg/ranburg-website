@@ -3,11 +3,16 @@ import { isAppLocale } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import PageHero from "@/components/ui/PageHero";
 
-export const metadata = buildMetadata({
-  title: "Terms of Service | Ranburg LLP",
-  description: "Terms of service for Ranburg.com including disclaimers for financial calculators and Salesforce developer tools.",
-  path: "/terms",
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Terms of Service | Ranburg LLP",
+    description: "Terms of service for Ranburg.com including disclaimers for financial calculators and Salesforce developer tools.",
+    path: "/terms",
+    locale,
+  });
+}
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;

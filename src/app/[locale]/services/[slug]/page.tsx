@@ -16,8 +16,9 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale: raw, slug } = await params;
-  setRequestLocale(isAppLocale(raw) ? raw : "en");
-  return getServiceMetadata(slug);
+  const locale = isAppLocale(raw) ? raw : "en";
+  setRequestLocale(locale);
+  return getServiceMetadata(slug, locale);
 }
 
 export default async function ServicePage({ params }: PageProps) {

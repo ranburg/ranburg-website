@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
       ...getCategoryAliasRedirects(),
     ]);
   },
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, follow" }];
+    return [
+      { source: "/:locale(es|pt|hi|ar|ja|ko)", headers: noindex },
+      { source: "/:locale(es|pt|hi|ar|ja|ko)/:path*", headers: noindex },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

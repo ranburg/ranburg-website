@@ -86,7 +86,7 @@ export default async function ToolPageShell({ slug, locale }: ToolPageProps) {
     ]),
     softwareApplicationJsonLd(h1, pageDescription, toolUrl, getSoftwareApplicationCategory(tool.category)),
     howToJsonLd(h1, tool.shortDescription, toolUrl, tool.howToUse),
-    faqJsonLd(seoSections.faq),
+    ...(seoSections.faq.length > 0 ? [faqJsonLd(seoSections.faq)] : []),
   ];
 
   const guideBlog = getBlogForTool(slug);
@@ -173,7 +173,7 @@ export default async function ToolPageShell({ slug, locale }: ToolPageProps) {
           />
           <ToolInternalLinks slug={slug} />
 
-          <ToolSeoContent tool={tool} locale={locale} />
+          <ToolSeoContent tool={tool} />
         </div>
       </section>
     </div>

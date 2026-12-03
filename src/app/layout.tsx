@@ -102,12 +102,6 @@ export default function RootLayout({
   return (
     <html className={`dark ${fontVars}`} suppressHydrationWarning>
       <head>
-        {/* Google AdSense — exact loader issued for ca-pub-4423485654472888. Present on every page. */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4423485654472888"
-          crossOrigin="anonymous"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('ranburg-theme');var d=t!=='light';document.documentElement.classList.toggle('dark',d);var p=localStorage.getItem('user_persona');if(p)document.documentElement.setAttribute('data-persona',p);var path=location.pathname.split('/').filter(Boolean)[0];var locales=['es','pt','hi','ar','ja','ko'];var loc=locales.indexOf(path)>=0?path:'en';document.documentElement.lang=loc;document.documentElement.dir=loc==='ar'?'rtl':'ltr';document.documentElement.setAttribute('data-locale',loc);}catch(e){}try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__ranburgMotion)document.documentElement.classList.remove('js-motion');},3500);}}catch(e){}})();`,

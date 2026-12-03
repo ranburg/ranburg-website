@@ -3,7 +3,6 @@ import { SITE, SITE_SOCIAL_URLS } from "./siteConfig";
 import {
   localeOgMap,
   localizedPath,
-  locales,
   type AppLocale,
 } from "@/i18n/routing";
 
@@ -32,29 +31,27 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
 }: PageSeoInput): Metadata {
+  const indexLocale = locale === "en" && !noIndex;
   const localized = localizedPath(locale, path);
   const url = `${SITE.url}${localized}`;
   const image = ogImage ?? SITE.defaultOgImage;
   const imageUrl = `${SITE.url}${image}`;
 
-  const languages: Record<string, string> = { "x-default": `${SITE.url}${path}` };
-  for (const loc of locales) {
-    languages[loc] = `${SITE.url}${localizedPath(loc, path)}`;
-  }
-
-  const alternateLocales = locales
-    .filter((loc) => loc !== locale)
-    .map((loc) => localeOgMap[loc]);
+  // Untranslated locales stay available to visitors but are not advertised as
+  // separate indexable copies of the English page.
+  const languages: Record<string, string> = {
+    "x-default": `${SITE.url}${localizedPath("en", path)}`,
+    en: `${SITE.url}${localizedPath("en", path)}`,
+  };
 
   return {
     title,
     description,
     keywords,
-    alternates: { canonical: url, languages },
+    alternates: { canonical: `${SITE.url}${localizedPath("en", path)}`, languages },
     // Thin / coming-soon URLs stay out of the index but still pass link equity.
-    robots: noIndex
-      ? { index: false, follow: true }
-      : {
+    robots: indexLocale
+      ? {
           index: true,
           follow: true,
           googleBot: {
@@ -64,14 +61,15 @@ export function buildMetadata({
             "max-snippet": -1,
             "max-video-preview": -1,
           },
-        },
+        }
+      : { index: false, follow: true },
     openGraph: {
       title,
       description,
       url,
       siteName: SITE.brand,
       locale: localeOgMap[locale] ?? SITE.locale,
-      alternateLocale: alternateLocales,
+      alternateLocale: [],
       type: ogType,
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
       ...(ogType === "article" && publishedTime

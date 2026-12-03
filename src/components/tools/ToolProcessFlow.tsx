@@ -1,44 +1,12 @@
 import type { ToolConfig } from "@/lib/toolsConfig";
-import { getStudentTool } from "@/lib/studentTools";
-import { CheckCircle2 } from "lucide-react";
 import { iconWell } from "@/components/tools/iconWell";
 
 interface ToolProcessFlowProps {
   tool: ToolConfig;
 }
 
-function getExpectedOutcomes(tool: ToolConfig): string[] {
-  const last = tool.howToUse[tool.howToUse.length - 1] ?? "Instant results you can copy or download";
-  const outcomes = [last.replace(/\.$/, "")];
-
-  if (getStudentTool(tool.slug)) return outcomes;
-
-  switch (tool.category) {
-    case "financial":
-      outcomes.push("Clear numbers you can trust for planning decisions");
-      break;
-    case "developer":
-      outcomes.push("Copy-ready output for your IDE or docs");
-      break;
-    case "salesforce":
-      outcomes.push("Paste-ready Salesforce config or code snippets");
-      break;
-    case "productivity":
-      outcomes.push("Ready-to-use tags, captions, or metrics");
-      break;
-    case "design":
-      outcomes.push("Downloadable files or converted assets");
-      break;
-    default:
-      outcomes.push("Results in seconds — no signup required");
-  }
-
-  return outcomes.slice(0, 3);
-}
-
 export default function ToolProcessFlow({ tool }: ToolProcessFlowProps) {
   const steps = tool.howToUse.slice(0, 5);
-  const outcomes = getExpectedOutcomes(tool);
   if (steps.length === 0) return null;
 
   return (
@@ -59,14 +27,6 @@ export default function ToolProcessFlow({ tool }: ToolProcessFlowProps) {
             </li>
           ))}
         </ol>
-        <ul className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
-          {outcomes.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-theme-muted">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-emerald" aria-hidden />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </details>
   );

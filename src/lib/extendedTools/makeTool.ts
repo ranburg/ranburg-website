@@ -17,8 +17,8 @@ interface MakeToolOptions {
   seoDescription?: string;
 }
 
-function defaultSeoDescription(title: string, shortDescription: string): string {
-  return `${shortDescription} Use ${title} online for free — fast, secure, no software or signup required. Instant results in your browser.`;
+function defaultSeoDescription(_title: string, shortDescription: string): string {
+  return shortDescription;
 }
 
 export function makeTool(opts: MakeToolOptions): ToolConfig {
@@ -32,7 +32,7 @@ export function makeTool(opts: MakeToolOptions): ToolConfig {
     badge: opts.badge,
     popular: opts.popular,
     seo: {
-      title: opts.seoTitle ?? `${opts.title} Online Free – Instant Results | Ranburg`,
+      title: opts.seoTitle ?? `${opts.title} | Ranburg`,
       description: opts.seoDescription ?? defaultSeoDescription(opts.title, opts.shortDescription),
       keywords: opts.keywords,
     },

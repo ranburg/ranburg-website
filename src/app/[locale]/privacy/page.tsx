@@ -5,11 +5,16 @@ import PageHero from "@/components/ui/PageHero";
 import { SITE } from "@/lib/siteConfig";
 import EmailLink from "@/components/contact/EmailLink";
 
-export const metadata = buildMetadata({
-  title: "Privacy Policy | Ranburg LLP",
-  description: "Privacy policy for Ranburg.com covering analytics, cookies, Google AdSense, and data handling for visitors and clients.",
-  path: "/privacy",
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Privacy Policy | Ranburg LLP",
+    description: "Privacy policy for Ranburg.com covering analytics, cookies, Google AdSense, and data handling for visitors and clients.",
+    path: "/privacy",
+    locale,
+  });
+}
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;

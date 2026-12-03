@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/siteConfig";
 
@@ -36,16 +37,29 @@ declare global {
 
 /**
  * Sparse AdSense display unit (client + slot from SITE).
- * Loader script is injected once in the root layout <head>.
+ * The loader is added only when this unit mounts, and only on English pages.
  */
 export default function AdPlaceholder({ placement, className }: AdPlaceholderProps) {
+  const locale = useLocale();
   const client = SITE.adsenseClient;
   const slot = SITE.adsenseSlot;
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
+  const showAd = locale === "en";
 
   useEffect(() => {
-    if (pushed.current) return;
+    if (!showAd) return;
+    if (document.querySelector("script[data-ranburg-adsense]")) return;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+    script.crossOrigin = "anonymous";
+    script.dataset.ranburgAdsense = "true";
+    document.head.appendChild(script);
+  }, [showAd, client]);
+
+  useEffect(() => {
+    if (!showAd || pushed.current) return;
     const el = insRef.current;
     if (!el) return;
     // Already initialized by a previous mount / HMR.
@@ -83,7 +97,9 @@ export default function AdPlaceholder({ placement, className }: AdPlaceholderPro
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, []);
+  }, [showAd]);
+
+  if (!showAd) return null;
 
   return (
     <aside

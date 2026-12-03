@@ -1,6 +1,5 @@
 import type { BlogPost } from "./blogTypes";
 import { TOOLS_CONFIG } from "./toolsConfig";
-import { SEO_CLUSTER_BLOG_POSTS } from "./blogConfigSeoClusters";
 
 /**
  * Per-tool "how to use X" posts repeated the tool page (same steps, same formula,
@@ -8,10 +7,7 @@ import { SEO_CLUSTER_BLOG_POSTS } from "./blogConfigSeoClusters";
  */
 export const TOOL_GUIDE_BLOG_POSTS: BlogPost[] = [];
 
-const AUTO_GUIDE_SLUGS = new Set<string>([
-  ...SEO_CLUSTER_BLOG_POSTS.map((p) => p.slug),
-  ...TOOL_GUIDE_BLOG_POSTS.map((p) => p.slug),
-]);
+const AUTO_GUIDE_SLUGS = new Set<string>(TOOL_GUIDE_BLOG_POSTS.map((p) => p.slug));
 
 /** Prefer a hand-written article. Never point a tool page at a template guide. */
 export function buildToolToBlogMap(allPosts: BlogPost[]): Map<string, string> {

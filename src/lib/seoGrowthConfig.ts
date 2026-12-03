@@ -1,5 +1,4 @@
 import { SITE } from "@/lib/siteConfig";
-import { SEO_CLUSTER_BLOG_POSTS } from "@/lib/blogConfigSeoClusters";
 import { TOOL_GUIDE_BLOG_POSTS } from "@/lib/blogConfigToolGuides";
 
 /**
@@ -247,15 +246,11 @@ export const TOOL_WORKED_EXAMPLES: Record<string, string[]> = {
   ],
 };
 
-const AUTO_BLOG_SLUGS = new Set<string>([
-  ...SEO_CLUSTER_BLOG_POSTS.map((p) => p.slug),
-  ...TOOL_GUIDE_BLOG_POSTS.map((p) => p.slug),
-]);
+const AUTO_BLOG_SLUGS = new Set<string>(TOOL_GUIDE_BLOG_POSTS.map((p) => p.slug));
 
 /**
- * Template blogs (keyword clusters and per-tool guides) stay reachable by URL
- * but are noindexed and kept out of the public blog. AdSense and Search treat
- * that scaled copy as low-value content. Only hand-written posts are indexable.
+ * Template posts are not in the blog list, so their old URLs 404.
+ * Anything that still matches this set stays noindexed. Only hand-written posts are indexable.
  */
 export function shouldNoIndexBlogPost(post: { slug: string }): boolean {
   return AUTO_BLOG_SLUGS.has(post.slug);

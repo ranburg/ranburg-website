@@ -66,31 +66,16 @@ const CTR_TITLE_OVERRIDES: Record<string, string> = {
   "calorie-calculator": "Calorie Calculator (BMR) Free | Ranburg",
 };
 
-const LOCALIZED_TITLE_SUFFIX: Record<AppLocale, string> = {
-  en: "Free online tool | Ranburg",
-  hi: "मुफ़्त ऑनलाइन टूल | Ranburg",
-  ar: "أداة مجانية | Ranburg",
-  es: "Herramienta gratis | Ranburg",
-  pt: "Ferramenta grátis | Ranburg",
-  ja: "無料ツール | Ranburg",
-  ko: "무료 온라인 도구 | Ranburg",
-};
-
 function looksLikeEnglishSeoTitle(value: string): boolean {
-  return /[A-Za-z]/.test(value) && !/[^\u0000-\u007F]/.test(value);
+  const letters = value.replace(/[^\p{L}]/gu, "");
+  return /[A-Za-z]/.test(letters) && !/[^\u0000-\u007F]/.test(letters);
 }
 
-/**
- * Title pattern: "[Tool Name] - Free Online Tool | Ranburg"
- */
+/** Title is the tool's own name. No shared "Free Online Tool" suffix. */
 export function buildToolPageTitle(tool: ToolConfig): string {
   const override = CTR_TITLE_OVERRIDES[tool.slug];
   if (override) return override.slice(0, 60);
   const primary = formatKeywordAsHeading(getToolPrimaryKeyword(tool));
-  const pattern = `${primary} - Free Online Tool | Ranburg`;
-  if (pattern.length <= 60) return pattern;
-  const compact = `${primary} - Free Tool | Ranburg`;
-  if (compact.length <= 60) return compact;
   return `${primary} | Ranburg`.slice(0, 60);
 }
 
@@ -99,7 +84,8 @@ export function buildLocalizedToolDocumentTitle(tool: ToolConfig, locale: AppLoc
   if (locale === "en") return buildToolPageTitle(tool);
   const seoTitle = tool.seo.title?.trim();
   if (seoTitle && !looksLikeEnglishSeoTitle(seoTitle)) return seoTitle.slice(0, 60);
-  return `${tool.title} — ${LOCALIZED_TITLE_SUFFIX[locale]}`.slice(0, 60);
+  const titled = `${tool.title} | Ranburg`;
+  return titled.length <= 60 ? titled : tool.title.slice(0, 60);
 }
 
 export function buildLocalizedToolDescription(tool: ToolConfig, locale: AppLocale): string {
@@ -109,88 +95,20 @@ export function buildLocalizedToolDescription(tool: ToolConfig, locale: AppLocal
   return (tool.shortDescription || buildToolPageDescription(tool)).slice(0, 160);
 }
 
-/**
- * Intent-rich meta description (≤160 chars) with free / online / secure / no software signals.
- */
+/** The tool's own sentence. No shared "free online / no signup" closer. */
 export function buildToolPageDescription(tool: ToolConfig): string {
-  const primaryHeading = formatKeywordAsHeading(getToolPrimaryKeyword(tool));
-  const primary = primaryHeading.toLowerCase();
-  const configured = tool.seo.description.trim();
-
-  // Hand-tuned descriptions that already include convert/free/online intent.
-  if (
-    configured.length >= 120 &&
-    /\bfree\b/i.test(configured) &&
-    /\bonline\b/i.test(configured)
-  ) {
-    return configured.slice(0, 160);
-  }
-
-  const intentLead = (() => {
-    if (tool.slug.includes("-to-") || /convert/i.test(tool.title)) {
-      const cleaned = primary.replace(/\s*converter\s*/gi, " ").replace(/\s+/g, " ").trim();
-      return `Convert ${cleaned} online for free.`;
-    }
-    if (/calculator/i.test(tool.title)) {
-      return `Free ${primaryHeading} online — instant results.`;
-    }
-    if (/generator/i.test(tool.title)) {
-      return `Free ${primaryHeading} online — create results in seconds.`;
-    }
-    return `Free ${primaryHeading} online.`;
-  })();
-
-  const body =
-    configured.length >= 80
-      ? configured
-      : `${tool.shortDescription} Fast, secure, no software required.`;
-
-  // Avoid duplicating an intent lead already present in the body.
-  const intentSnippet = intentLead.slice(0, 24);
-  const bodyAlreadyHasIntent = body.toLowerCase().includes(intentSnippet.toLowerCase());
-
-  const lead = bodyAlreadyHasIntent ? "" : `${intentLead} `;
-  const needsClose = !/\bno signup\b|\bno account\b|\bfree forever\b/i.test(`${lead}${body}`);
-  const combined = `${lead}${body}${needsClose ? " No signup." : ""}`
-    .replace(/\s+/g, " ")
-    .trim();
-
-  return combined.slice(0, 160);
+  return tool.shortDescription.replace(/\s+/g, " ").trim().slice(0, 160);
 }
 
 export function buildToolPageKeywords(tool: ToolConfig): string[] {
-  const primary = getToolPrimaryKeyword(tool);
-  const extras = [
-    primary,
-    `free ${primary}`,
-    `${primary} online`,
-    `${primary} free`,
-    `online ${primary}`,
-    `how to use ${tool.title}`,
-    `free ${tool.title}`,
-    `${tool.title} online`,
-    "free online tool",
-    "no signup",
-    "ranburg tools",
-  ];
-
-  if (tool.slug.includes("-to-")) {
-    extras.push(`convert ${tool.slug.replace(/-/g, " ")}`, "batch convert", "secure converter");
-  }
-  if (tool.category === "design") {
-    extras.push("browser image tool", "privacy first converter");
-  }
-  if (tool.category === "financial") {
-    extras.push("India calculator", "free finance tool");
-  }
-
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const k of [...tool.seo.keywords, ...extras]) {
-    const key = k.toLowerCase().trim();
+  for (const raw of [getToolPrimaryKeyword(tool), tool.title, ...tool.seo.keywords]) {
+    const value = raw.trim();
+    const key = value.toLowerCase();
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    out.push(k.trim());
+    out.push(value);
   }
-  return out.slice(0, 18);
+  return out.slice(0, 8);
 }

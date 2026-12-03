@@ -18,7 +18,8 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: raw, slug } = await params;
-  setRequestLocale(isAppLocale(raw) ? raw : "en");
+  const locale = isAppLocale(raw) ? raw : "en";
+  setRequestLocale(locale);
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
   return buildMetadata({
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: study.seo.description,
     path: `/case-studies/${slug}`,
     keywords: study.seo.keywords,
+    locale,
   });
 }
 

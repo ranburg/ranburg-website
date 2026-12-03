@@ -6,19 +6,24 @@ import ServiceBento, { ServicesCTA } from "@/components/services/ServiceBento";
 import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Salesforce Consulting Services | Ranburg LLP",
-  description:
-    "OmniStudio, Revenue Cloud, Industries Cloud, LWC, integrations, managed services, and staff augmentation from certified Salesforce consultants in Jaipur, India.",
-  path: "/services",
-  keywords: [
-    "Salesforce consulting services",
-    "Salesforce development India",
-    "OmniStudio consultant",
-    "Revenue Cloud implementation",
-    "Experience Cloud development",
-  ],
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = isAppLocale(raw) ? raw : "en";
+  return buildMetadata({
+    title: "Salesforce Consulting Services | Ranburg LLP",
+    description:
+      "OmniStudio, Revenue Cloud, Industries Cloud, LWC, integrations, managed services, and staff augmentation from certified Salesforce consultants in Jaipur, India.",
+    path: "/services",
+    locale,
+    keywords: [
+      "Salesforce consulting services",
+      "Salesforce development India",
+      "OmniStudio consultant",
+      "Revenue Cloud implementation",
+      "Experience Cloud development",
+    ],
+  });
+}
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
