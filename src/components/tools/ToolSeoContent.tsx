@@ -1,6 +1,7 @@
 import type { ToolConfig } from "@/lib/toolsConfig";
 import { editorialToolFaqs, toolWorkedExample } from "@/lib/toolSeoGenerator";
 import { TOOL_WORKED_EXAMPLES } from "@/lib/seoGrowthConfig";
+import { PRIORITY_TOOL_GUIDES } from "@/lib/priorityToolGuides";
 import { getStudentTool } from "@/lib/studentTools";
 
 /**
@@ -15,10 +16,21 @@ export default function ToolSeoContent({ tool }: { tool: ToolConfig }) {
   const example = toolWorkedExample(tool);
   const showExample = Boolean(example) && example !== bannerExample && example !== formula;
   const faqs = editorialToolFaqs(tool);
-  if (!formula && !showExample && faqs.length === 0) return null;
+  const guide = PRIORITY_TOOL_GUIDES[tool.slug];
+  if (!formula && !showExample && faqs.length === 0 && !guide?.length) return null;
 
   return (
     <article className="mt-16 space-y-10 border-t border-theme-subtle pt-12">
+      {guide && guide.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium tracking-tight text-theme-heading">What this page does</h2>
+          {guide.map((paragraph) => (
+            <p key={paragraph.slice(0, 48)} className="text-sm leading-relaxed text-theme-muted sm:text-base">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+      )}
       {formula && (
         <section>
           <h2 className="text-xl font-medium tracking-tight text-theme-heading">How this result is calculated</h2>

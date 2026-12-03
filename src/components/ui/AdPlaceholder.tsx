@@ -37,7 +37,8 @@ declare global {
 
 /**
  * Sparse AdSense display unit (client + slot from SITE).
- * The loader is added only when this unit mounts, and only on English pages.
+ * The loader lives in the root document head. This effect only adds it if that tag is missing.
+ * One manual unit, English pages only. Page-level and overlay ads are not enabled here.
  */
 export default function AdPlaceholder({ placement, className }: AdPlaceholderProps) {
   const locale = useLocale();
