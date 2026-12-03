@@ -1,5 +1,6 @@
 import type { BlogPost, BlogCategoryId } from "./blogTypes";
 import { BLOG_POSTS } from "./blogConfig";
+import { isIndexableBlogPost } from "./seoGrowthConfig";
 
 export type { BlogCategoryId } from "./blogTypes";
 
@@ -32,17 +33,18 @@ export function inferBlogCategory(post: BlogPost): BlogCategoryId {
 }
 
 export function getRelatedBlogPosts(currentSlug: string, limit = 3): BlogPost[] {
+  const editorial = BLOG_POSTS.filter(isIndexableBlogPost);
   const current = BLOG_POSTS.find((p) => p.slug === currentSlug);
-  if (!current) return BLOG_POSTS.slice(0, limit);
+  if (!current) return editorial.slice(0, limit);
   const cat = inferBlogCategory(current);
-  const same = BLOG_POSTS.filter((p) => p.slug !== currentSlug && inferBlogCategory(p) === cat);
+  const same = editorial.filter((p) => p.slug !== currentSlug && inferBlogCategory(p) === cat);
   const relatedTools = new Set(current.relatedTools);
-  const byTool = BLOG_POSTS.filter(
+  const byTool = editorial.filter(
     (p) =>
       p.slug !== currentSlug &&
       !same.includes(p) &&
       p.relatedTools.some((t) => relatedTools.has(t))
   );
-  const rest = BLOG_POSTS.filter((p) => p.slug !== currentSlug && !same.includes(p) && !byTool.includes(p));
+  const rest = editorial.filter((p) => p.slug !== currentSlug && !same.includes(p) && !byTool.includes(p));
   return [...same, ...byTool, ...rest].slice(0, limit);
 }

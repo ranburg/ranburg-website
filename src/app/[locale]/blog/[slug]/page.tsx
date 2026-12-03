@@ -38,17 +38,18 @@ export const dynamic = "force-static";
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale: raw, slug } = await params;
-  setRequestLocale(isAppLocale(raw) ? raw : "en");
+  const locale = isAppLocale(raw) ? raw : "en";
+  setRequestLocale(locale);
   const post = getBlogBySlug(slug);
   if (!post) return {};
   return buildMetadata({
     title: post.seo.title,
     description: post.seo.description,
     path: `/blog/${slug}`,
-    locale: isAppLocale(raw) ? raw : "en",
+    locale,
     keywords: post.seo.keywords,
     ogType: "article",
-    noIndex: shouldNoIndexBlogPost(post),
+    noIndex: locale !== "en" || shouldNoIndexBlogPost(post),
     publishedTime: post.date,
     modifiedTime: post.date,
   });

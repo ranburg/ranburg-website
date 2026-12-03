@@ -236,6 +236,7 @@ export function ResumeBuilderTool() {
         </div>
       </div>
       <div className="overflow-hidden rounded-2xl border border-theme-subtle bg-white p-8 text-slate-900 shadow-sm">
+        <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">Paper preview — this stays white so it matches a printed page</p>
         <div ref={previewRef} className="space-y-4">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">{name}</h2>
@@ -355,6 +356,7 @@ export function PdfSignerTool() {
       <input value={name} onChange={(e) => setName(e.target.value)} className="input-field" placeholder="Typed name under signature" />
       <div>
         <p className="mb-2 text-sm font-medium text-theme-body">Draw signature (optional)</p>
+        <p className="mb-2 text-xs text-theme-muted">Use the white pad so the ink stays visible. Click and drag. Leave it blank to sign with your typed name only.</p>
         <canvas
           ref={canvasRef}
           width={560}

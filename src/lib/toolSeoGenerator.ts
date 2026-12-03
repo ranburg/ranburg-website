@@ -5,6 +5,7 @@ import { TOOL_WORKED_EXAMPLES, TOOL_UNIQUE_FAQS } from "./seoGrowthConfig";
 import { getToolPrimaryKeyword, formatKeywordAsHeading } from "./toolPageSeo";
 import { getExplicitRelatedSlugs } from "./toolRelatedLinks";
 import { getRecommendedTools } from "./toolRecommendations";
+import { getStudentTool, STUDENT_TOOLS } from "./studentTools";
 
 export interface SeoComparisonRow {
   feature: string;
@@ -409,7 +410,41 @@ const EXAMPLE_TEMPLATES: Record<string, string[]> = {
   ],
 };
 
+function studentToolSeo(tool: ToolConfig): ToolSeoSections | null {
+  const student = getStudentTool(tool.slug);
+  if (!student) return null;
+
+  const whatIs = `${student.summary} ${student.formula}`;
+  const whyUse = `Worked example: ${student.example}`;
+  const howItWorks = `Change one input at a time. The result applies only this rule: ${student.formula} If your department uses another scale, grace rule, or rounding step, use that rule instead of this result.`;
+  const siblings = STUDENT_TOOLS.filter((item) => item.subject === student.subject && item.slug !== student.slug)
+    .slice(0, 4)
+    .map((item) => item.slug);
+  const faq = tool.faq.slice(0, 5);
+  const combined = [whatIs, whyUse, howItWorks, ...faq.map((item) => `${item.question} ${item.answer}`)].join(" ");
+
+  return {
+    whatIs,
+    whyUse,
+    howItWorks,
+    examples: [student.example],
+    benefits: [student.summary, student.formula],
+    useCases: [student.example],
+    compatibility: "It runs in the browser after the page has loaded.",
+    commonIssues: `A marked sheet that uses a different rule will not match. Check your inputs against this example: ${student.example}`,
+    privacy: "What you type stays in this browser tab. This calculator does not send the numbers to a server.",
+    comparison: null,
+    faq,
+    relatedSlugs: siblings,
+    lastUpdated: TOOL_SEO_CONTENT_UPDATED,
+    wordCountHint: combined.split(/\s+/).filter(Boolean).length,
+  };
+}
+
 export function generateToolSeoSections(tool: ToolConfig): ToolSeoSections {
+  const studentSections = studentToolSeo(tool);
+  if (studentSections) return studentSections;
+
   const category = getCategoryById(tool.category);
   const seoCat = getPrimarySeoCategoryForTool(tool.slug);
   const catLabel = category?.label ?? "Online Tools";

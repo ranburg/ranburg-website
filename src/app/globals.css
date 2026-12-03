@@ -9,57 +9,61 @@
    * Token names are shared by every tool component — change values here, not names.
    */
   :root {
-    --background: #f4f1eb;
-    --foreground: #0d0d0d;
+    --background: #e7f4fb;
+    --foreground: #0c2340;
     --nav-height: 5.25rem;
-    --accent: #0d9b8a;
-    --accent-soft: #14b8a6;
-    --accent-emerald: #0d9b8a;
-    --surface: #faf8f3;
-    --surface-elevated: #ffffff;
-    --surface-raised: #f0ede6;
-    --glass-bg: rgba(255, 255, 255, 0.78);
-    --glass-border: rgba(13, 13, 13, 0.08);
-    --line-strong: rgba(13, 13, 13, 0.14);
-    --card-hover: #ffffff;
-    --grid-color: rgba(13, 13, 13, 0.045);
-    --nav-bg: rgba(244, 241, 235, 0.82);
-    --dropdown-bg: #ffffff;
-    --dropdown-border: rgba(13, 13, 13, 0.1);
-    --input-bg: #ffffff;
-    --input-border: rgba(13, 13, 13, 0.14);
-    --range-track: #e2ded5;
-    --ink-muted: #56534d;
+    --accent: #0c6e9e;
+    --accent-soft: #3aa0d8;
+    --accent-emerald: #0c6e9e;
+    --surface: rgba(255, 255, 255, 0.5);
+    --surface-elevated: rgba(255, 255, 255, 0.78);
+    --surface-raised: rgba(255, 255, 255, 0.62);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(12, 60, 100, 0.12);
+    --line-strong: rgba(12, 50, 90, 0.18);
+    --card-hover: rgba(255, 255, 255, 0.92);
+    --grid-color: rgba(12, 70, 120, 0.06);
+    --nav-bg: rgba(232, 244, 252, 0.72);
+    --dropdown-bg: rgba(255, 255, 255, 0.94);
+    --dropdown-border: rgba(12, 60, 100, 0.12);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --input-border: rgba(12, 60, 100, 0.16);
+    --range-track: #c5dceb;
+    --ink-muted: #3d5670;
     --on-accent: #ffffff;
-    --shadow-color: 13 13 13;
-    --glow-strength: 14%;
+    --shadow-color: 12 40 70;
+    --glow-strength: 16%;
+    --font-ui: var(--font-noto-sans);
+    --heading-tracking: -0.02em;
     color-scheme: light;
   }
 
   .dark {
-    --background: #0d0d0d;
-    --foreground: #ffffff;
-    --accent: #2ee6c8;
-    --accent-soft: #7cf3df;
-    --accent-emerald: #2ee6c8;
-    --surface: #131313;
-    --surface-elevated: #181818;
-    --surface-raised: #1f1f1f;
-    --glass-bg: rgba(24, 24, 24, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --card-hover: #1d1d1d;
-    --grid-color: rgba(255, 255, 255, 0.035);
-    --nav-bg: rgba(13, 13, 13, 0.78);
-    --dropdown-bg: #151515;
-    --dropdown-border: rgba(255, 255, 255, 0.1);
-    --input-bg: #121212;
-    --input-border: rgba(255, 255, 255, 0.12);
-    --range-track: #2a2a2a;
-    --ink-muted: #b0b0b0;
-    --on-accent: #0d0d0d;
+    --background: #120814;
+    --foreground: #fff7f2;
+    --accent: #ff8b5a;
+    --accent-soft: #ffc2a3;
+    --accent-emerald: #ff8b5a;
+    --surface: rgba(22, 10, 28, 0.5);
+    --surface-elevated: rgba(32, 12, 36, 0.74);
+    --surface-raised: rgba(48, 16, 40, 0.55);
+    --glass-bg: rgba(18, 8, 24, 0.66);
+    --glass-border: rgba(255, 170, 130, 0.18);
+    --line-strong: rgba(255, 186, 150, 0.28);
+    --card-hover: rgba(58, 18, 42, 0.82);
+    --grid-color: rgba(255, 180, 140, 0.05);
+    --nav-bg: rgba(16, 6, 20, 0.72);
+    --dropdown-bg: rgba(28, 10, 32, 0.94);
+    --dropdown-border: rgba(255, 160, 120, 0.2);
+    --input-bg: rgba(14, 6, 18, 0.78);
+    --input-border: rgba(255, 170, 130, 0.22);
+    --range-track: #3a2434;
+    --ink-muted: #f0d2c6;
+    --on-accent: #2a100c;
     --shadow-color: 0 0 0;
-    --glow-strength: 20%;
+    --glow-strength: 22%;
+    --font-ui: var(--font-poppins);
+    --heading-tracking: -0.045em;
     color-scheme: dark;
   }
 
@@ -73,6 +77,7 @@
     overflow-x: hidden;
     color: var(--foreground);
     background-color: var(--background);
+    font-family: var(--font-ui), var(--font-poppins), system-ui, sans-serif;
     font-feature-settings: "ss01", "cv11";
   }
 
@@ -80,7 +85,13 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.02em;
+    letter-spacing: var(--heading-tracking);
+    font-family: var(--font-poppins), var(--font-ui), system-ui, sans-serif;
+  }
+
+  .dark h1,
+  .dark h2 {
+    font-weight: 500;
   }
 
   ::selection {
@@ -156,6 +167,8 @@
     @apply rounded-2xl transition-all duration-300;
     background: var(--surface-elevated);
     border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
   }
 
   .glass-card:hover {
@@ -170,6 +183,8 @@
     background: var(--surface-elevated);
     border: 1px solid var(--glass-border);
     box-shadow: 0 24px 60px -40px rgb(var(--shadow-color) / 0.45);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
   }
 
   /* Plain card used by the redesigned chrome. */
@@ -178,6 +193,24 @@
     border-radius: 1.25rem;
     background: var(--surface-elevated);
     border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .dark .card,
+  .dark .tool-surface,
+  .dark .glass-card {
+    border-radius: 1.4rem;
+    box-shadow:
+      0 24px 50px -28px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 196, 170, 0.12);
+  }
+
+  html:not(.dark) .card,
+  html:not(.dark) .tool-surface,
+  html:not(.dark) .glass-card {
+    border-radius: 1.15rem;
+    box-shadow: 0 18px 40px -28px rgba(12, 50, 90, 0.35);
   }
 
   /* Cursor-following glow. --mx / --my are set by MotionEffects. */
@@ -493,6 +526,46 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+    background: var(--background);
+  }
+
+  .ambient-photo {
+    position: absolute;
+    inset: -4%;
+    background-image: url("/theme/bg-light.jpg");
+    background-size: cover;
+    background-position: center;
+    animation: bg-drift 46s ease-in-out infinite alternate;
+  }
+
+  .dark .ambient-photo {
+    background-image: url("/theme/bg-dark.jpg");
+    background-position: 72% center;
+  }
+
+  .ambient-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.22));
+  }
+
+  .dark .ambient-scrim {
+    background: radial-gradient(ellipse at 50% 20%, rgba(10, 4, 16, 0.08), rgba(8, 2, 12, 0.28) 85%);
+  }
+
+  /* Unfilled AdSense units paint a blank white rectangle. Keep the slot only when an ad actually fills. */
+  aside[data-ad-placement]:not(:has(ins[data-ad-status="filled"])) {
+    display: none !important;
+  }
+
+  .adsbygoogle {
+    background: transparent !important;
+  }
+
+  .dark :where(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]) {
+    background-color: var(--input-bg);
+    color: var(--foreground);
+    border-color: var(--input-border);
   }
 
   .ambient-blob {
@@ -727,6 +800,19 @@
   to {
     transform: translate3d(-16vw, -12vh, 0) scale(1.2);
   }
+}
+
+@keyframes bg-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+body.font-sans {
+  font-family: var(--font-ui), var(--font-poppins), system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

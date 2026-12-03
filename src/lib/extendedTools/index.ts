@@ -9,6 +9,7 @@ import { INDIA_FINANCE_TOOLS } from "./indiaFinanceTools";
 import { CATALOG_TOOLS } from "./catalogTools";
 import { DEMAND_TOOLS } from "./demandTools";
 import { PLANNER_TOOLS } from "./plannerTools";
+import { STUDENT_TOOL_CONFIGS } from "../studentTools";
 
 export const EXTENDED_TOOLS = [
   ...IMAGE_TOOLS,
@@ -23,6 +24,7 @@ export const EXTENDED_TOOLS = [
   ...CATALOG_TOOLS,
   ...DEMAND_TOOLS,
   ...PLANNER_TOOLS,
+  ...STUDENT_TOOL_CONFIGS,
 ];
 
 export {

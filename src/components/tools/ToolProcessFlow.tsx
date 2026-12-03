@@ -1,4 +1,5 @@
 import type { ToolConfig } from "@/lib/toolsConfig";
+import { getStudentTool } from "@/lib/studentTools";
 import { CheckCircle2 } from "lucide-react";
 import { iconWell } from "@/components/tools/iconWell";
 
@@ -9,6 +10,8 @@ interface ToolProcessFlowProps {
 function getExpectedOutcomes(tool: ToolConfig): string[] {
   const last = tool.howToUse[tool.howToUse.length - 1] ?? "Instant results you can copy or download";
   const outcomes = [last.replace(/\.$/, "")];
+
+  if (getStudentTool(tool.slug)) return outcomes;
 
   switch (tool.category) {
     case "financial":

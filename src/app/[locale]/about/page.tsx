@@ -93,6 +93,45 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="py-6 sm:py-10">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="space-y-10 text-base leading-relaxed text-theme-muted">
+            <div>
+              <h2 className="text-2xl font-medium tracking-tight text-theme-heading">What this site is</h2>
+              <p className="mt-4">
+                ranburg.com is the public site of Ranburg LLP, a registered partnership in Jaipur. Two things live here, and they are not the same product. The first is a library of free browser tools: Indian loan and investment calculators (EMI, SIP, SWP, GST, foreclosure, XIRR), file utilities such as PDF merge and HEIC to JPG, and small developer helpers such as JSON formatting. The second is Salesforce consulting — Industries Cloud, OmniStudio, and Revenue Cloud — described on the Services and case-study pages and delivered under a contract, not inside a calculator.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-medium tracking-tight text-theme-heading">How the calculators work</h2>
+              <p className="mt-4">
+                Financial tools use published formulas and show the assumptions on the page. EMI uses the standard reducing-balance formula. SIP compounds a fixed monthly investment. Step-up SIP raises that instalment once a year. XIRR solves the internal rate of return from the dates and amounts you enter. None of these pages pull your bank, broker, or credit file. Unless a tool says it calls a public API (live currency rates, or a public social profile), the numbers stay in your browser.
+              </p>
+              <p className="mt-4">
+                Outputs are estimates. They omit tax, exit load, processing fees, and rate resets unless you type those in yourself. A SIP projection is not a mutual-fund recommendation, and an EMI figure is not a sanction letter. For a loan, tax return, or portfolio decision, use the tool to frame the question, then confirm it with the lender, the fund document, or a qualified adviser.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-medium tracking-tight text-theme-heading">What we publish</h2>
+              <p className="mt-4">
+                Guides on the blog are written by Ranburg around a worked example: a rupee SIP held flat versus stepped up, a home-loan eligibility case, a CSS shadow stack, a Salesforce implementation boundary. We do not treat swapped-keyword pages as articles. Older template drafts are not listed in the blog and are marked so search engines do not index them.
+              </p>
+              <p className="mt-4">
+                Pages are maintained when a formula, a label, or a policy changes. If a result looks wrong, write to{" "}
+                <a href={`mailto:${SITE.email}`} className="text-accent underline-offset-2 hover:underline">
+                  {SITE.email}
+                </a>{" "}
+                or call{" "}
+                <a href={`tel:${SITE.phoneTel}`} className="text-accent underline-offset-2 hover:underline">
+                  {SITE.phone}
+                </a>
+                . The office is in {SITE.address.formatted}.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center" data-reveal="up">

@@ -1,5 +1,6 @@
 import type { ToolConfig } from "./toolsConfig";
 import { TOOLS_CONFIG } from "./toolsConfig";
+import { getStudentTool } from "./studentTools";
 
 export const SEO_CATEGORY_SLUGS = [
   "seo",
@@ -465,6 +466,7 @@ export function getToolsForSeoCategory(slug: SeoCategorySlug): ToolConfig[] {
 }
 
 export function getPrimarySeoCategoryForTool(toolSlug: string): SeoCategoryHub | undefined {
+  if (getStudentTool(toolSlug)) return getSeoCategoryHub("calculators");
   const slugs = TOOL_SEO_CATEGORY_MAP[toolSlug];
   if (!slugs?.length) {
     const tool = TOOLS_CONFIG.find((t) => t.slug === toolSlug);

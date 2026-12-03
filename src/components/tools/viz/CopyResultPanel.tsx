@@ -24,7 +24,7 @@ export function CopyResultPanel({
       </div>
       {children}
       {text ? (
-        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-theme-subtle/60 bg-[var(--background)]/60 p-3 text-sm text-theme-muted">
+        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-theme-subtle bg-theme-surface p-3 text-sm text-theme-muted">
           {text}
         </pre>
       ) : (

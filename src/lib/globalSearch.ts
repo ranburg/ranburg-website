@@ -1,6 +1,7 @@
 import { TOOLS_CONFIG } from "./toolsConfig";
 import { COMING_SOON_TOOLS } from "./toolComingSoonConfig";
 import { BLOG_POSTS } from "./blogConfig";
+import { isIndexableBlogPost } from "./seoGrowthConfig";
 import { CASE_STUDIES } from "./caseStudiesConfig";
 import { searchTools } from "./toolSearch";
 
@@ -86,6 +87,7 @@ export function globalSearch(
 
   if (filter === "all" || filter === "blog") {
     BLOG_POSTS.filter((p) => {
+      if (!isIndexableBlogPost(p)) return false;
       const hay = `${p.title} ${p.excerpt} ${p.seo.keywords.join(" ")} ${p.category}`;
       return matchesQuery(hay, q);
     }).forEach((p) => {

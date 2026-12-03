@@ -3,6 +3,7 @@ import { TOOLS_CONFIG, getToolBySlug, type ToolConfig } from "./toolsConfig";
 import { getToolsByMetric } from "./toolAnalytics";
 import { TOOL_POPULARITY_ORDER } from "./toolPopularity";
 import { getExplicitRelatedSlugs } from "./toolRelatedLinks";
+import { getStudentTool, STUDENT_TOOLS } from "./studentTools";
 
 function keywordOverlap(a: ToolConfig, b: ToolConfig): number {
   const kwA = new Set([...a.title.toLowerCase().split(/\s+/), ...(a.seo.keywords ?? []).map((k) => k.toLowerCase())]);
@@ -26,6 +27,14 @@ function getPopularSlugsForRecommendations(): string[] {
 export function getRecommendedTools(currentSlug: string, limit = 8): ToolConfig[] {
   const current = getToolBySlug(currentSlug);
   if (!current) return TOOLS_CONFIG.filter((t) => t.popular).slice(0, limit);
+
+  const student = getStudentTool(currentSlug);
+  if (student) {
+    return STUDENT_TOOLS.filter((tool) => tool.subject === student.subject && tool.slug !== currentSlug)
+      .slice(0, limit)
+      .map((tool) => getToolBySlug(tool.slug))
+      .filter((tool): tool is ToolConfig => Boolean(tool));
+  }
 
   const result: ToolConfig[] = [];
   const seen = new Set<string>([currentSlug]);

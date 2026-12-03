@@ -247,27 +247,18 @@ export const TOOL_WORKED_EXAMPLES: Record<string, string[]> = {
   ],
 };
 
-const PRIORITY_SET = new Set<string>(PRIORITY_INDEX_TOOL_SLUGS);
-
 const AUTO_BLOG_SLUGS = new Set<string>([
   ...SEO_CLUSTER_BLOG_POSTS.map((p) => p.slug),
   ...TOOL_GUIDE_BLOG_POSTS.map((p) => p.slug),
 ]);
 
 /**
- * Thin auto-generated blogs (non-priority tool guides / clusters) stay live for UX
- * but are noindexed so they do not dilute crawl budget or Helpful Content signals.
- * Hand-written posts and auto content tied to priority tools remain indexable.
+ * Template blogs (keyword clusters and per-tool guides) stay reachable by URL
+ * but are noindexed and kept out of the public blog. AdSense and Search treat
+ * that scaled copy as low-value content. Only hand-written posts are indexable.
  */
-export function shouldNoIndexBlogPost(post: {
-  slug: string;
-  featuredToolSlug?: string;
-  relatedTools: string[];
-}): boolean {
-  if (!AUTO_BLOG_SLUGS.has(post.slug)) return false;
-  const featured = post.featuredToolSlug ?? post.relatedTools[0];
-  if (featured && PRIORITY_SET.has(featured)) return false;
-  return true;
+export function shouldNoIndexBlogPost(post: { slug: string }): boolean {
+  return AUTO_BLOG_SLUGS.has(post.slug);
 }
 
 export function isIndexableBlogPost(post: {

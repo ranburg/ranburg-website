@@ -195,13 +195,12 @@ Every blog guide should CTA to the live tool (`featuredToolSlug`).
 
 | Variable | Example | Purpose |
 |----------|---------|---------|
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-…` | Loads adsbygoogle + real ad units |
-| `NEXT_PUBLIC_ADSENSE_SLOT` | numeric slot id | Ad unit slot |
-| `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | `pub-…` | `/ads.txt` line |
+| `NEXT_PUBLIC_ADSENSE_SLOT` | numeric slot id | Ad unit slot — turns the ad placements into real units |
+| `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | `pub-…` | Optional override for the `/ads.txt` line |
 | `NEXT_PUBLIC_AFFILIATE_ENABLED` | `true` | Shows affiliate CTA |
 | Affiliate URL envs | (see `AffiliateCta`) | Hosting / VPN / creator links |
 
-Until AdSense env is set, `AdPlaceholder` shows a layout placeholder and `/ads.txt` serves comments only.
+The AdSense publisher ID lives in `SITE.adsenseClient` (`src/lib/siteConfig.ts`): the loader script is in the `<head>` of every page and `/ads.txt` is served from it. Until `NEXT_PUBLIC_ADSENSE_SLOT` is set, `AdPlaceholder` shows a layout placeholder instead of a real unit. Placements are deliberately sparse — at most two per page.
 
 ### Ad placement rules
 

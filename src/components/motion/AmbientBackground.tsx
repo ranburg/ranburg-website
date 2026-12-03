@@ -5,10 +5,8 @@
 export default function AmbientBackground() {
   return (
     <div className="ambient" aria-hidden>
-      <div className="ambient-blob ambient-blob-a" />
-      <div className="ambient-blob ambient-blob-b" />
-      <div className="ambient-blob ambient-blob-c" />
-      <div className="absolute inset-0 bg-grid mask-fade-b opacity-70" />
+      <div className="ambient-photo" />
+      <div className="ambient-scrim" />
     </div>
   );
 }
